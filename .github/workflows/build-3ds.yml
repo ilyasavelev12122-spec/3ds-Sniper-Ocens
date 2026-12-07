@@ -7,8 +7,15 @@ jobs:
       image: devkitpro/devkitarm:latest
     steps:
       - uses: actions/checkout@v4
+
+      - name: Find specs file
+        run: |
+          find /opt/devkitpro -name "3dsx.specs"
+          find /opt/devkitpro -name "*.specs"
+
       - name: Build 3DSX
         run: make
+
       - name: Upload 3DSX
         uses: actions/upload-artifact@v4
         with:
