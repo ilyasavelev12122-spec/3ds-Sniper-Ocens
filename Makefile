@@ -29,8 +29,8 @@ export INCLUDE  := $(foreach dir,$(INCLUDES),-I$(CURDIR)/$(dir)) \
 
 export LIBPATHS := $(foreach dir,$(LIBDIRS),-L$(CURDIR)/$(dir))
 
-# ИСПРАВЛЕНО: убран -mtp=soft
-export ARCH     := -march=armv6k -mtune=mpcore -mfloat-abi=hard
+# ИСПРАВЛЕНО: убран -mfloat-abi=hard
+export ARCH     := -march=armv6k -mtune=mpcore
 
 export CFLAGS   := -g -Wall -O2 -mword-relocations \
                    -fomit-frame-pointer -ffunction-sections \
