@@ -1,29 +1,16 @@
 name: Build 3DS
-
-on:
-  push:
-    branches: [ main ]
-  workflow_dispatch:
-
+on: [push, workflow_dispatch]
 jobs:
   build:
     runs-on: ubuntu-latest
     container:
       image: devkitpro/devkitarm:latest
-
     steps:
-      - name: Checkout code
-        uses: actions/checkout@v4
-
+      - uses: actions/checkout@v4
       - name: Build 3DSX
-        run: |
-          # Больше никаких make clean, просто собираем
-          make
-
+        run: make
       - name: Upload 3DSX
         uses: actions/upload-artifact@v4
         with:
           name: sniper-clicker-3dsx
-          path: |
-            *.3dsx
-            *.smdh
+          path: "*.3dsx"
