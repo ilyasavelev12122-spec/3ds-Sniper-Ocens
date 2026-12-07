@@ -17,9 +17,7 @@ jobs:
 
       - name: Build 3DSX
         run: |
-          # Очищаем старые файлы сборки (если остались от Vita)
-          make clean || true
-          # Запускаем сборку
+          # Больше никаких make clean, просто собираем
           make
 
       - name: Upload 3DSX
