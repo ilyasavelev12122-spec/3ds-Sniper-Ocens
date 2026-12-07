@@ -4,7 +4,6 @@
 
 TARGET      := sniper_new_australia
 
-# Указываем полные пути к инструментам внутри контейнера
 PREFIX      := /opt/devkitpro/devkitARM/bin/arm-none-eabi-
 CC          := $(PREFIX)gcc
 
@@ -13,7 +12,9 @@ export INCLUDE  := -I$(DEVKITPRO)/libctru/include -I$(DEVKITPRO)/libcitro2d/incl
 export LIBPATHS := -L$(DEVKITPRO)/libctru/lib -L$(DEVKITPRO)/libcitro2d/lib -L$(DEVKITPRO)/libcitro3d/lib
 
 export CFLAGS   := -g -Wall -O2 -mword-relocations -fomit-frame-pointer -ffunction-sections
-export LDFLAGS  := -g -specs=$(DEVKITPRO)/libctru/lib/3dsx.specs
+
+# Убрали -specs=3dsx.specs
+export LDFLAGS  := -g
 
 LIBS            := -lcitro2d -lcitro3d -lctru -lm
 
