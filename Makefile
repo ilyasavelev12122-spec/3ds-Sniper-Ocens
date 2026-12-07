@@ -38,8 +38,8 @@ export CFLAGS   := -g -Wall -O2 -mword-relocations \
 export CXXFLAGS := $(CFLAGS) -fno-rtti -fno-exceptions -std=gnu++11
 export ASFLAGS  := -g $(ARCH)
 
-# ИСПРАВЛЕНО: Убрали -specs=3dsx.specs
-export LDFLAGS  := -g $(ARCH) -Wl,-Map,$(notdir $*.map)
+# ИСПРАВЛЕНО: Убрали -Wl,-Map
+export LDFLAGS  := -g $(ARCH)
 
 LIBS            := -lcitro2d -lcitro3d -lctru -lm
 
