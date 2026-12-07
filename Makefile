@@ -6,44 +6,38 @@ ifeq ($(strip $(DEVKITARM)),)
 $(error "Please set DEVKITARM in your environment. export DEVKITARM=<path to>devkitARM")
 endif
 
-TOPDIR ?= $(CURDIR)
-include $(DEVKITARM)/3ds_rules
-
 TARGET      := sniper_new_australia
 BUILD       := build
-# Ищем прямо в корне
+
+# Ищем исходники в корне
 SOURCES     := .
 
-APP_TITLE       := Sniper Clicker
-APP_DESCRIPTION := Test Clicker
-APP_AUTHOR      := Your Name
-
 export OUTPUT   := $(CURDIR)/$(TARGET)
-export TOPDIR   := $(CURDIR)
 
-export INCLUDE  := -I$(CURDIR) -I$(CURDIR)/$(BUILD)
-export LIBPATHS := $(foreach dir,$(LIBDIRS),-L$(CURDIR)/$(dir))
+# ВОТ ТУТ МЫ УКАЗЫВАЕМ ПУТИ К БИБЛИОТЕКАМ 3DS
+export DEVKITPRO ?= /opt/devkitpro
+export INCLUDE  := -I$(DEVKITPRO)/libctru/include -I$(DEVKITPRO)/libcitro2d/include -I$(DEVKITPRO)/libcitro3d/include
+export LIBPATHS := -L$(DEVKITPRO)/libctru/lib -L$(DEVKITPRO)/libcitro2d/lib -L$(DEVKITPRO)/libcitro3d/lib
 
-export CFLAGS   := -g -Wall -O2 -mword-relocations \
-                   -fomit-frame-pointer -ffunction-sections
-export CXXFLAGS := $(CFLAGS) -fno-rtti -fno-exceptions -std=gnu++11
-export LDFLAGS  := -g
+# Флаги компиляции
+export CFLAGS   := -g -Wall -O2 -mword-relocations -fomit-frame-pointer -ffunction-sections
+export LDFLAGS  := -g -specs=$(DEVKITPRO)/libctru/lib/3dsx.specs
 
 LIBS            := -lcitro2d -lcitro3d -lctru -lm
 
-# Принудительно собираем main.o из main.c
 OBJS := main.o
 
 $(OUTPUT).elf: $(OBJS)
 	@echo linking $(notdir $@)
-	@$(CC) $(LDFLAGS) $(OBJS) $(LIBPATHS) $(LIBS) -o $@
+	@arm-none-eabi-gcc $(LDFLAGS) $(OBJS) $(LIBPATHS) $(LIBS) -o $@
 
 main.o: main.c
 	@echo compiling $(notdir $<)
-	@$(CC) $(CFLAGS) $(INCLUDE) -c $< -o $@
+	@arm-none-eabi-gcc $(CFLAGS) $(INCLUDE) -c $< -o $@
 
+# Утилита 3dsxtool лежит в папке bin
 $(OUTPUT).3dsx : $(OUTPUT).elf
-	@3dsxtool $< $@
+	@$(DEVKITPRO)/tools/bin/3dsxtool $< $@
 
 clean:
-	@rm -f *.o *.elf *.3dsx *.smdh
+	@rm -f *.o *.elf *.3dsx
