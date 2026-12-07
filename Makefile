@@ -29,8 +29,8 @@ export INCLUDE  := $(foreach dir,$(INCLUDES),-I$(CURDIR)/$(dir)) \
 
 export LIBPATHS := $(foreach dir,$(LIBDIRS),-L$(CURDIR)/$(dir))
 
-# ИСПРАВЛЕНО: убран -mfloat-abi=hard
-export ARCH     := -march=armv6k -mtune=mpcore
+# ИСПРАВЛЕНО: Полностью убрали флаги архитектуры, тулчейн сам всё знает
+export ARCH     := 
 
 export CFLAGS   := -g -Wall -O2 -mword-relocations \
                    -fomit-frame-pointer -ffunction-sections \
