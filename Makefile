@@ -29,7 +29,6 @@ export INCLUDE  := $(foreach dir,$(INCLUDES),-I$(CURDIR)/$(dir)) \
 
 export LIBPATHS := $(foreach dir,$(LIBDIRS),-L$(CURDIR)/$(dir))
 
-# ИСПРАВЛЕНО: Полностью убрали флаги архитектуры, тулчейн сам всё знает
 export ARCH     := 
 
 export CFLAGS   := -g -Wall -O2 -mword-relocations \
@@ -38,7 +37,9 @@ export CFLAGS   := -g -Wall -O2 -mword-relocations \
 
 export CXXFLAGS := $(CFLAGS) -fno-rtti -fno-exceptions -std=gnu++11
 export ASFLAGS  := -g $(ARCH)
-export LDFLAGS  := -specs=3dsx.specs -g $(ARCH) -Wl,-Map,$(notdir $*.map)
+
+# ИСПРАВЛЕНО: Убрали -specs=3dsx.specs
+export LDFLAGS  := -g $(ARCH) -Wl,-Map,$(notdir $*.map)
 
 LIBS            := -lcitro2d -lcitro3d -lctru -lm
 
