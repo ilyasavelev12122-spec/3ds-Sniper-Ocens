@@ -11,8 +11,7 @@ include $(DEVKITARM)/3ds_rules
 
 TARGET      := sniper_new_australia
 BUILD       := build
-# ИСПРАВЛЕНО: Ищем файлы в корне, а не в папке source
-SOURCES     := .
+SOURCES     := source
 INCLUDES    :=
 DATA        :=
 GRAPHICS    :=
