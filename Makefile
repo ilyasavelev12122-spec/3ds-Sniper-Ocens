@@ -11,7 +11,8 @@ include $(DEVKITARM)/3ds_rules
 
 TARGET      := sniper_new_australia
 BUILD       := build
-SOURCES     := source
+# ИСПРАВЛЕНО: Ищем файлы в корне, а не в папке source
+SOURCES     := .
 INCLUDES    :=
 DATA        :=
 GRAPHICS    :=
@@ -37,8 +38,6 @@ export CFLAGS   := -g -Wall -O2 -mword-relocations \
 
 export CXXFLAGS := $(CFLAGS) -fno-rtti -fno-exceptions -std=gnu++11
 export ASFLAGS  := -g $(ARCH)
-
-# ИСПРАВЛЕНО: Убрали -Wl,-Map
 export LDFLAGS  := -g $(ARCH)
 
 LIBS            := -lcitro2d -lcitro3d -lctru -lm
